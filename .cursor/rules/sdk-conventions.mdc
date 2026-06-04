@@ -1,0 +1,52 @@
+---
+description: Coding conventions for python_bitvavo_api — style, REST/WebSocket patterns, new endpoints
+globs: python_bitvavo_api/**/*.py
+alwaysApply: false
+---
+
+# SDK conventions
+
+Match existing code in `bitvavo.py`; do not refactor unrelated style.
+
+## Style
+
+- **Indentation**: 2 spaces
+- **Naming**: camelCase public methods (`placeOrder`, `getRemainingLimit`) aligned with Bitvavo API names
+
+## Parameters
+
+- Required arguments: positional parameters
+- Optional query/body fields: `options=None` dict
+- Query strings: `createPostfix(options)`
+
+```python
+# Good — optional filters as dict
+def markets(self, options=None):
+  postfix = createPostfix(options)
+  return self.publicRequest(self.base + '/markets' + postfix)
+
+# Bad — do not introduce **kwargs or snake_case public methods
+def markets(self, market=None, **kwargs): ...
+```
+
+## REST
+
+- Public endpoints: `publicRequest(url)`
+- Private endpoints: `privateRequest(endpoint, postfix, body, method)`
+- Responses update rate limits via `updateRateLimit` (headers or error JSON)
+
+## WebSocket
+
+For each REST method, mirror the nested `Bitvavo.websocket` pattern:
+
+1. Method registers a callback and sets `action` in the JSON payload
+2. `doSend(..., private=True)` for authenticated calls
+3. Handle the matching `action` in `on_message`
+
+## New endpoint checklist
+
+1. Confirm path, auth, and body in Bitvavo docs
+2. Add REST method on `Bitvavo`
+3. Add WebSocket method + `on_message` handler
+4. Add or uncomment example in `testApi.py`
+5. Update `README.md` or `docs/rest.md` if user-facing

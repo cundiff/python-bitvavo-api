@@ -1,0 +1,27 @@
+---
+description: What this Bitvavo Python SDK repo is, how it is laid out, and how to verify changes
+alwaysApply: true
+---
+
+# Repository overview
+
+This repo is a thin Python wrapper around [Bitvavo API v2](https://docs.bitvavo.com/), published on PyPI as `python_bitvavo_api`.
+
+## Layout
+
+- **Implementation**: `python_bitvavo_api/bitvavo.py` — REST on `Bitvavo`, WebSockets on nested `Bitvavo.websocket`
+- **Manual checks**: `python_bitvavo_api/testApi.py` (integration-style examples, not a test runner)
+- **User docs**: `README.md` (WebSocket focus), `docs/rest.md` (REST reference)
+- **Release**: `CONTRIBUTING.md`, `.scripts/bump.py`, `.github/workflows/release.yml`
+
+## Dependencies
+
+`requests`, `websocket-client` — see `setup.py`.
+
+## Verification
+
+There is **no pytest/unittest suite**. After SDK changes, use `testApi.py` with placeholder keys or public-only calls (`time()`, `markets()`). Requires network.
+
+## Out of scope
+
+Do not invent endpoints or parameters. Match [official Bitvavo API docs](https://docs.bitvavo.com/).
