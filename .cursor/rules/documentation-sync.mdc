@@ -1,0 +1,23 @@
+---
+description: Keep README, rest.md, and CONTRIBUTING aligned when changing SDK surface or releases
+globs: "**/*.md"
+alwaysApply: false
+---
+
+# Documentation sync
+
+When changing SDK behavior or public API:
+
+| Change type | Update |
+|-------------|--------|
+| WebSocket usage / examples | `README.md` |
+| REST usage / parameters | `docs/rest.md` |
+| Release process | `CONTRIBUTING.md` |
+
+## API reference
+
+Link to https://docs.bitvavo.com/ for parameter semantics and rate weights. Do not copy full endpoint reference into rules or skills.
+
+## Scope
+
+Do not duplicate entire release workflows in `.cursor/rules/` — point to `CONTRIBUTING.md` instead.
